@@ -1,0 +1,200 @@
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* The linear-gradient creates the 'darkness' over your bg.png */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('bg.png');
+    
+    /* Background Properties */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Centering the Card */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #0f172a;
+}
+
+/* Login Card Container */
+.login-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+/* Input Styles */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+    font-size: 0.85rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+/* Button Styles */
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Bottom Text */
+.footer-text {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.footer-text a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+/* Password Toggle Styling */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 60px; /* Make space for the button inside the input */
+}
+
+.toggle-icon {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #007bff;
+    user-select: none; /* Prevents text highlighting on click */
+}
+
+.toggle-icon:hover {
+    color: #0056b3;
+}
+
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 1rem;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+/* --- Dark Mode for Login --- */
+body.dark-mode .login-card {
+    background: #020617;
+    color: #e5e7eb;
+}
+
+body.dark-mode h2 {
+    color: #e5e7eb;
+}
+
+body.dark-mode p {
+    color: #cbd5f5;
+}
+
+body.dark-mode label {
+    color: #e5e7eb;
+}
+
+body.dark-mode input {
+    background-color: #020617;
+    border-color: #1f2937;
+    color: #e5e7eb;
+}
+
+body.dark-mode input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+}
+
+body.dark-mode .login-btn {
+    background-color: #2563eb;
+}
+
+body.dark-mode .login-btn:hover {
+    background-color: #1d4ed8;
+}
+
+body.dark-mode .footer-text {
+    color: #9ca3af;
+}
+
+body.dark-mode .footer-text a {
+    color: #60a5fa;
+}

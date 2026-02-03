@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPI Automation - Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">⚙</div>
+            <div>
+                <h3>KPI Automation</h3>
+                <span>Microchip Philippines</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="dashboard-section">
+                    <a href="#"><span>📊</span> Dashboard</a>
+                </li>
+                <li class="nav-item" data-target="projects-section">
+                    <a href="#"><span>📁</span> Projects</a>
+                </li>
+                <li class="nav-item" data-target="issues-section">
+                    <a href="#"><span>⚠️</span> Issues</a>
+                </li>
+                <li class="nav-item" data-target="test-cases-section">
+                    <a href="#"><span>✅</span> Test Cases</a>
+                </li>
+                <li class="nav-item" data-target="user-performance-section">
+                    <a href="#"><span>👥</span> User Performance</a>
+                </li>
+                <li class="nav-item" data-target="reports-section">
+                    <a href="#"><span>📄</span> Reports</a>
+                </li>
+            </ul>
+
+            <ul class="nav-menu bottom">
+                <li class="nav-item" data-target="settings-section">
+                    <a href="#"><span>⚙️</span> Settings</a>
+                </li>
+                <li class="nav-item" data-target="account-section">
+                    <a href="#"><span>👤</span> Account</a>
+                </li>
+                <li>
+                    <a href="index.html" class="logout-link"><span>↪</span> Logout</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="header-title" id="page-title">Dashboard Overview</div>
+            <div class="user-profile">
+                <div class="profile-info">
+                    <span class="user-name">Eng. Alex Rivera</span>
+                    <span class="user-role">Admin</span>
+                </div>
+                <div class="avatar">AR</div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section id="dashboard-section" class="content-section">
+                <div class="stat-cards">
+                    <div class="card"><h3>Total Users</h3><p>1,240</p></div>
+                    <div class="card"><h3>Active Projects</h3><p>12</p></div>
+                    <div class="card"><h3>Success Rate</h3><p>94%</p></div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="container-card chart-card">
+                        <div class="chart-header">
+                            <h3>Project Progress Breakdown</h3>
+                            <p class="chart-subtitle">Active projects completion (%)</p>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="projectProgressChart" aria-label="Project progress breakdown chart" role="img"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="container-card chart-card">
+                        <div class="chart-header">
+                            <h3>Success vs Failure Rate</h3>
+                            <p class="chart-subtitle">Automation test results</p>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="testResultChart" aria-label="Test result doughnut chart" role="img"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="container-card chart-card chart-span-2">
+                        <div class="chart-header">
+                            <h3>Issue Severity Trend</h3>
+                            <p class="chart-subtitle">Critical vs Low issues over time</p>
+                        </div>
+                        <div class="chart-canvas-wrap chart-tall">
+                            <canvas id="issueSeverityChart" aria-label="Issue severity trend line chart" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="container-card" style="margin-top: 20px;">
+                    <h3>Project Status Overview</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Manager</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Issues</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MCU Firmware Update v2.1</td>
+                                <td>Alex Rivera</td>
+                                <td><span class="badge active">Active</span></td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+                                </td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>IoT Gateway Prototype</td>
+                                <td>Sarah Chen</td>
+                                <td><span class="badge delayed">Delayed</span></td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 40%; background: #ef4444;"></div></div>
+                                </td>
+                                <td>1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="projects-section" class="content-section" style="display: none;">
+                <div class="list-header">
+                    <h3>Project Management</h3>
+                    <button class="add-btn">+ New Project</button>
+                </div>
+                <div class="container-card">
+                    <p>List of all ongoing and archived projects.</p>
+                    </div>
+            </section>
+
+            <section id="issues-section" class="content-section" style="display: none;">
+                <div class="container-card">
+                    <h3>Reported System Issues</h3>
+                    <div class="issue-item">
+                        <strong>⚠️ Database Latency</strong> - Reported by QA (High Priority)
+                    </div>
+                </div>
+            </section>
+
+            <section id="test-cases-section" class="content-section" style="display: none;">
+                <div class="list-header">
+                    <h3>Test Case Management</h3>
+                    <button class="add-btn">+ Add Test Result</button>
+                </div>
+                <div class="container-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Test Name</th>
+                                <th>Executed At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status-check green">✔</span></td>
+                                <td>Boot Sequence Check</td>
+                                <td>5/14/2024, 6:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-check red">✘</span></td>
+                                <td>Memory Stress Test</td>
+                                <td>5/14/2024, 6:30 PM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="reports-section" class="content-section" style="display: none;">
+                <div class="container-card">
+                    <h3>Analytical Reports</h3>
+                    <button class="add-btn">Download PDF Report</button>
+                    <button class="add-btn" style="background: #374151;">Export to Excel</button>
+                </div>
+            </section>
+
+            <section id="user-performance-section" class="content-section" style="display: none;">
+                <div class="list-header">
+                    <h3>User Performance</h3>
+                    <p style="color:#6b7280; font-size:0.9rem;">Overview of current users and their focus areas.</p>
+                </div>
+                <div class="container-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Current Project</th>
+                                <th>Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Maria Santos</td>
+                                <td>maria.sa</td>
+                                <td>SA</td>
+                                <td>MCU Firmware Update v2.1</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Juan Dela Cruz</td>
+                                <td>juan.qa</td>
+                                <td>QA</td>
+                                <td>Memory Stress Test Suite</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 60%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Ana Lopez</td>
+                                <td>ana.ba</td>
+                                <td>BA</td>
+                                <td>IoT Gateway Requirements</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 55%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Carlos Reyes</td>
+                                <td>carlos.dev</td>
+                                <td>DEV</td>
+                                <td>Gateway API Integration</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 45%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Luis Cruz</td>
+                                <td>luis.sa</td>
+                                <td>SA</td>
+                                <td>System Architecture Review</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 70%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Paula Garcia</td>
+                                <td>paula.qa</td>
+                                <td>QA</td>
+                                <td>Regression Test Pack</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Rico Mendoza</td>
+                                <td>rico.ba</td>
+                                <td>BA</td>
+                                <td>Reporting KPIs Definition</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>Sophia Tan</td>
+                                <td>sophia.dev</td>
+                                <td>DEV</td>
+                                <td>Dashboard UI Enhancements</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Mark Villanueva</td>
+                                <td>mark.qa</td>
+                                <td>QA</td>
+                                <td>Automation Coverage</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 40%;"></div></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Ella Ramos</td>
+                                <td>ella.sa</td>
+                                <td>SA</td>
+                                <td>Security Review</td>
+                                <td>
+                                    <div class="progress-bar"><div class="progress" style="width: 30%;"></div></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="settings-section" class="content-section" style="display: none;">
+                <div class="container-card">
+                    <h3>System Settings</h3>
+                    <label>Dark Mode</label> <input type="checkbox">
+                </div>
+            </section>
+            
+            <section id="account-section" class="content-section" style="display: none;">
+                <div class="container-card">
+                    <h3>Account Profile</h3>
+                    <p><strong>Name:</strong> Alex Rivera</p>
+                    <p><strong>Email:</strong> alex.rivera@microchip.com</p>
+                </div>
+
+                <div class="container-card" style="margin-top: 20px;">
+                    <h3>Team Users</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Maria Santos</td>
+                                <td>maria.sa</td>
+                                <td>SA</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Juan Dela Cruz</td>
+                                <td>juan.qa</td>
+                                <td>QA</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Ana Lopez</td>
+                                <td>ana.ba</td>
+                                <td>BA</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Carlos Reyes</td>
+                                <td>carlos.dev</td>
+                                <td>DEV</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Luis Cruz</td>
+                                <td>luis.sa</td>
+                                <td>SA</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Paula Garcia</td>
+                                <td>paula.qa</td>
+                                <td>QA</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Rico Mendoza</td>
+                                <td>rico.ba</td>
+                                <td>BA</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>Sophia Tan</td>
+                                <td>sophia.dev</td>
+                                <td>DEV</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Mark Villanueva</td>
+                                <td>mark.qa</td>
+                                <td>QA</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Ella Ramos</td>
+                                <td>ella.sa</td>
+                                <td>SA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+
