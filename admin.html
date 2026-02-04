@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">Admin Panel</div>
+        <nav>
+            <ul>
+                <li class="nav-item active" data-target="dashboard-section">
+                    <a href="#">Dashboard</a>
+                </li>
+                <li class="nav-item" data-target="users-section">
+                    <a href="#">Users</a>
+                </li>
+                <li class="nav-item" data-target="settings-section">
+                    <a href="#">Settings</a>
+                </li>
+                <li><a href="index.html" class="logout-link">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="header-title" id="page-title">Dashboard Overview</div>
+            <div class="user-profile">
+                <span>Welcome, Admin</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section id="dashboard-section" class="content-section">
+                <div class="stat-cards">
+                    <div class="card">
+                        <h3>Total Users</h3>
+                        <p>1,240</p>
+                    </div>
+                    <div class="card">
+                        <h3>Active Projects</h3>
+                        <p>12</p>
+                    </div>
+                    <div class="card">
+                        <h3>Revenue</h3>
+                        <p>$4,500</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users-section" class="content-section" style="display: none;">
+                <div class="user-list-container">
+                    <div class="list-header">
+                        <h3>User Management</h3>
+                        <button class="add-btn">+ Add User</button>
+                    </div>
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-icon">JD</div>
+                                        <span>John Doe</span>
+                                    </div>
+                                </td>
+                                <td>john@example.com</td>
+                                <td>Editor</td>
+                                <td>
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-icon" style="background: #e67e22;">SM</div>
+                                        <span>Sarah Miller</span>
+                                    </div>
+                                </td>
+                                <td>sarah@test.com</td>
+                                <td>Admin</td>
+                                <td>
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
