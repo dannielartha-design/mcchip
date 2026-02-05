@@ -104,6 +104,41 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="calendar-card">
+                    <div class="calendar-topbar">
+                        <div class="calendar-date" aria-live="polite"></div>
+                        <div class="calendar-menu">
+                            <button class="calendar-icon-btn" type="button" data-calendar-menu aria-haspopup="true" aria-expanded="false" aria-label="Select month and year">v</button>
+                            <div class="calendar-menu-panel" role="menu">
+                                <label class="calendar-menu-label" for="calendar-month-select">Month</label>
+                                <select id="calendar-month-select" class="calendar-select" aria-label="Select month"></select>
+                                <label class="calendar-menu-label" for="calendar-year-select">Year</label>
+                                <select id="calendar-year-select" class="calendar-select" aria-label="Select year"></select>
+                                <button class="calendar-apply-btn" type="button">Go</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calendar-body">
+                        <div class="calendar-header">
+                            <div class="calendar-month" aria-live="polite"></div>
+                            <div class="calendar-controls">
+                                <button class="calendar-btn" type="button" data-calendar="prev" aria-label="Previous month">&lt;</button>
+                                <button class="calendar-btn" type="button" data-calendar="next" aria-label="Next month">&gt;</button>
+                            </div>
+                        </div>
+                        <div class="calendar-weekdays" aria-hidden="true">
+                            <span>Su</span>
+                            <span>Mo</span>
+                            <span>Tu</span>
+                            <span>We</span>
+                            <span>Th</span>
+                            <span>Fr</span>
+                            <span>Sa</span>
+                        </div>
+                        <div class="calendar-grid" id="dashboard-calendar" role="grid" aria-label="Monthly calendar grid"></div>
+                    </div>
+                </div>
                 
                 <div class="container-card" style="margin-top: 20px;">
                     <h3>Project Status Overview</h3>
@@ -144,30 +179,194 @@
 
             <section id="projects-section" class="content-section" style="display: none;">
                 <div class="list-header">
-                    <h3>Project Management</h3>
-                    <button class="add-btn">+ New Project</button>
-                </div>
-                <div class="container-card">
-                    <p>List of all ongoing and archived projects.</p>
+                    <div>
+                        <h3>Projects</h3>
+                        <p style="color:#6b7280; font-size:0.9rem;">Track ongoing initiatives and timelines.</p>
                     </div>
+                    <div class="project-toolbar">
+                        <div class="search-wrap">
+                            <span class="search-icon">Q</span>
+                            <input class="search-input" type="search" placeholder="Search projects..." aria-label="Search projects">
+                        </div>
+                        <button class="add-btn">+ New Project</button>
+                    </div>
+                </div>
+
+                <div class="project-grid">
+                    <article class="project-card">
+                        <div class="project-title">MCU Firmware Update v2.1</div>
+                        <div class="project-desc">Firmware optimization for 32-bit MCUs</div>
+                        <div class="project-row">
+                            <span>Status</span>
+                            <span class="badge active">Active</span>
+                        </div>
+                        <div class="project-row project-progress">
+                            <span>Progress</span>
+                            <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+                            <span class="progress-value">65%</span>
+                        </div>
+                        <div class="project-footer">
+                            <span>Manager: <strong>Alex Rivera</strong></span>
+                            <span>End: <strong>2024-06-30</strong></span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-title">IoT Gateway Prototype</div>
+                        <div class="project-desc">Secure gateway for industrial IoT sensors</div>
+                        <div class="project-row">
+                            <span>Status</span>
+                            <span class="badge delayed">Delayed</span>
+                        </div>
+                        <div class="project-row project-progress">
+                            <span>Progress</span>
+                            <div class="progress-bar"><div class="progress" style="width: 40%; background: #ef4444;"></div></div>
+                            <span class="progress-value">40%</span>
+                        </div>
+                        <div class="project-footer">
+                            <span>Manager: <strong>Sarah Chen</strong></span>
+                            <span>End: <strong>2024-08-15</strong></span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-title">Automated Test Bench</div>
+                        <div class="project-desc">Next-gen automated testing rig</div>
+                        <div class="project-row">
+                            <span>Status</span>
+                            <span class="badge completed">Completed</span>
+                        </div>
+                        <div class="project-row project-progress">
+                            <span>Progress</span>
+                            <div class="progress-bar"><div class="progress" style="width: 100%;"></div></div>
+                            <span class="progress-value">100%</span>
+                        </div>
+                        <div class="project-footer">
+                            <span>Manager: <strong>Mike Ross</strong></span>
+                            <span>End: <strong>2024-03-01</strong></span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-title">Legacy System Migration</div>
+                        <div class="project-desc">Migrating legacy 8-bit systems to 16-bit</div>
+                        <div class="project-row">
+                            <span>Status</span>
+                            <span class="badge pending">Pending</span>
+                        </div>
+                        <div class="project-row project-progress">
+                            <span>Progress</span>
+                            <div class="progress-bar"><div class="progress" style="width: 20%; background: #f59e0b;"></div></div>
+                            <span class="progress-value">20%</span>
+                        </div>
+                        <div class="project-footer">
+                            <span>Manager: <strong>Camille Cruz</strong></span>
+                            <span>End: <strong>2024-11-10</strong></span>
+                        </div>
+                    </article>
+                </div>
             </section>
 
             <section id="issues-section" class="content-section" style="display: none;">
-                <div class="container-card">
-                    <h3>Reported System Issues</h3>
-                    <div class="issue-item">
-                        <strong>⚠️ Database Latency</strong> - Reported by QA (High Priority)
+                <div class="list-header">
+                    <div>
+                        <h3>Issue Tracking</h3>
+                        <p style="color:#6b7280; font-size:0.9rem;">Monitor bugs, risks, and fixes.</p>
                     </div>
+                    <div class="project-toolbar">
+                        <div class="search-wrap">
+                            <span class="search-icon">Q</span>
+                            <input class="search-input" type="search" placeholder="Search issues..." aria-label="Search issues">
+                        </div>
+                        <button class="add-btn">+ Log Issue</button>
+                    </div>
+                </div>
+
+                <div class="container-card issues-card">
+                    <div class="issues-title">Active Issues</div>
+                    <table class="issues-table">
+                        <thead>
+                            <tr>
+                                <th>Severity</th>
+                                <th>Issue</th>
+                                <th>Project</th>
+                                <th>Status</th>
+                                <th>Assignee</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="severity-pill severity-critical">
+                                        <span class="severity-dot"></span>Critical
+                                    </span>
+                                </td>
+                                <td>Memory leak in main loop</td>
+                                <td class="issue-project">MCU Firmware Update v2.1</td>
+                                <td><span class="status-pill status-progress">In Progress</span></td>
+                                <td>Dev Team A</td>
+                                <td class="issue-date">2024-05-10</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="severity-pill severity-low">
+                                        <span class="severity-dot"></span>Low
+                                    </span>
+                                </td>
+                                <td>UI glitch on boot</td>
+                                <td class="issue-project">MCU Firmware Update v2.1</td>
+                                <td><span class="status-pill status-open">Open</span></td>
+                                <td>UI Team</td>
+                                <td class="issue-date">2024-05-12</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="severity-pill severity-high">
+                                        <span class="severity-dot"></span>High
+                                    </span>
+                                </td>
+                                <td>Encryption handshake timeout</td>
+                                <td class="issue-project">IoT Gateway Prototype</td>
+                                <td><span class="status-pill status-open">Open</span></td>
+                                <td>Security Team</td>
+                                <td class="issue-date">2024-05-14</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="severity-pill severity-medium">
+                                        <span class="severity-dot"></span>Medium
+                                    </span>
+                                </td>
+                                <td>Sensor calibration drift</td>
+                                <td class="issue-project">Automated Test Bench</td>
+                                <td><span class="status-pill status-resolved">Resolved</span></td>
+                                <td>QA Team</td>
+                                <td class="issue-date">2024-02-20</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
             <section id="test-cases-section" class="content-section" style="display: none;">
                 <div class="list-header">
-                    <h3>Test Case Management</h3>
+                    <div>
+                        <h3>Test Case Management</h3>
+                        <p style="color:#6b7280; font-size:0.9rem;">Review test results across projects.</p>
+                    </div>
                     <button class="add-btn">+ Add Test Result</button>
                 </div>
-                <div class="container-card">
-                    <table class="data-table">
+                <div class="test-suite">
+                    <div class="test-suite-header">
+                        <span>MCU Firmware Update v2.1</span>
+                        <div class="suite-meta">
+                            <span class="passed">2 Passed</span>
+                            <span class="failed">1 Failed</span>
+                            <span>Pass Rate: 67%</span>
+                        </div>
+                    </div>
+                    <table class="test-table">
                         <thead>
                             <tr>
                                 <th>Status</th>
@@ -177,14 +376,51 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span class="status-check green">✔</span></td>
+                                <td class="test-status pass">Pass</td>
                                 <td>Boot Sequence Check</td>
                                 <td>5/14/2024, 6:00 PM</td>
                             </tr>
                             <tr>
-                                <td><span class="status-check red">✘</span></td>
+                                <td class="test-status fail">Fail</td>
                                 <td>Memory Stress Test</td>
                                 <td>5/14/2024, 6:30 PM</td>
+                            </tr>
+                            <tr>
+                                <td class="test-status pass">Pass</td>
+                                <td>Peripheral IO Test</td>
+                                <td>5/14/2024, 7:00 PM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="test-suite">
+                    <div class="test-suite-header">
+                        <span>IoT Gateway Prototype</span>
+                        <div class="suite-meta">
+                            <span class="passed">1 Passed</span>
+                            <span class="failed">0 Failed</span>
+                            <span>Pass Rate: 50%</span>
+                        </div>
+                    </div>
+                    <table class="test-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Test Name</th>
+                                <th>Executed At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="test-status pass">Pass</td>
+                                <td>Network Latency Test</td>
+                                <td>5/13/2024, 10:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td class="test-status warn">Pending</td>
+                                <td>Security Protocol Check</td>
+                                <td>5/13/2024, 11:00 PM</td>
                             </tr>
                         </tbody>
                     </table>
@@ -192,10 +428,47 @@
             </section>
 
             <section id="reports-section" class="content-section" style="display: none;">
-                <div class="container-card">
-                    <h3>Analytical Reports</h3>
-                    <button class="add-btn">Download PDF Report</button>
-                    <button class="add-btn" style="background: #374151;">Export to Excel</button>
+                <div class="list-header">
+                    <div>
+                        <h3>Reports</h3>
+                        <p style="color:#6b7280; font-size:0.9rem;">Generate and export project summaries.</p>
+                    </div>
+                    <button class="add-btn">Export to PDF</button>
+                </div>
+
+                <div class="container-card report-card">
+                    <div class="report-header">
+                        <div>
+                            <div class="report-title">Executive KPI Summary</div>
+                            <div class="report-subtitle">Microchip Philippines - Engineering Division</div>
+                        </div>
+                        <div class="report-meta">
+                            <div><strong>Report Date</strong></div>
+                            <div>11/29/2025</div>
+                            <div style="margin-top: 8px;"><strong>Generated By</strong></div>
+                            <div>Eng. Alex Rivera</div>
+                        </div>
+                    </div>
+                    <div class="report-divider"></div>
+                    <div class="report-metrics">
+                        <div class="metric-card">
+                            <div class="metric-label">Active Projects</div>
+                            <div class="metric-value blue">1</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Total Issues</div>
+                            <div class="metric-value red">4</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Tests Passed</div>
+                            <div class="metric-value green">3</div>
+                        </div>
+                    </div>
+                    <div class="container-card" style="margin-bottom: 0;">
+                        <h3>Project Velocity</h3>
+                        <p style="color:#6b7280; font-size:0.9rem;">Placeholder for chart / KPI trend.</p>
+                        <div style="height: 180px; background: #f1f5f9; border-radius: 10px;"></div>
+                    </div>
                 </div>
             </section>
 
